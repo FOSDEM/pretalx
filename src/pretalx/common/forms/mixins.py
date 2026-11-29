@@ -279,8 +279,8 @@ class QuestionFieldsMixin:
                         "application/msword",
                         ".docx",
                     ],
-                    "doc": [".doc"],
-                    "rtf": ["application/rtf"],
+                    ".doc": ["application/msword", ".doc"],
+                    ".rtf": ["application/rtf", "text/rtf", ".rtf"],
                     ".pptx": [
                         "application/vnd.openxmlformats-officedocument.presentationml.presentation",
                         "application/vnd.ms-powerpoint",
@@ -293,6 +293,15 @@ class QuestionFieldsMixin:
                         ".xlsx",
                     ],
                     ".xls": [".xls"],
+                    ".odt": ["application/vnd.oasis.opendocument.text", ".odt"],
+                    ".ods": [
+                        "application/vnd.oasis.opendocument.spreadsheet",
+                        ".ods",
+                    ],
+                    ".odp": [
+                        "application/vnd.oasis.opendocument.presentation",
+                        ".odp",
+                    ],
                 },
             )
             field.original_help_text = original_help_text
