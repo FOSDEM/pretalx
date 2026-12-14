@@ -189,8 +189,7 @@ class SubmissionForm(ReadOnlyFlag, RequestRequire, forms.ModelForm):
                 speaker_avails=None,
                 speaker_profiles=None)
             if len(warnings) > 0:
-                print(warnings)
-                message_list=[i["message"] for i in warnings]
+                message_list = [str(i["message"]) for i in warnings]
                 self.add_error(
                     "start",
                     forms.ValidationError(
