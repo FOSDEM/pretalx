@@ -887,27 +887,26 @@ class Submission(GenerateCode, PretalxModel):
 
     @cached_property
     def slot(self):
-        """The first scheduled :class:`~pretalx.schedule.models.slot.TalkSlot`
-        of this submission in the current.
+        """The first :class:`~pretalx.schedule.models.slot.TalkSlot` of this
+        submission in the WIP :class:`~pretalx.schedule.models.schedule.Schedule`.
 
-        :class:`~pretalx.schedule.models.schedule.Schedule`.
+        FOSDEM: we always use the WIP schedule, not the released one.
 
         Note that this slot is not guaranteed to be visible.
         """
         return (
-            self.event.current_schedule.talks.filter(submission=self)
+            self.event.wip_schedule.talks.filter(submission=self)
             .select_related("room", "submission", "submission__event")
             .first()
-            if self.event.current_schedule
-            else None
         )
 
     @cached_property
     def current_slots(self):
-        if not self.event.current_schedule:
-            return None
-        return self.event.current_schedule.talks.filter(
-            submission=self, is_visible=True
+        # FOSDEM: always use the WIP schedule, not the released one. A WIP
+        # slot is marked visible once the talk is confirmed; also require a
+        # start time, as releasing a schedule would.
+        return self.event.wip_schedule.talks.filter(
+            submission=self, is_visible=True, start__isnull=False
         ).select_related("room")
 
     @cached_property

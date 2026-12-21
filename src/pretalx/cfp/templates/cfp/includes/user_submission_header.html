@@ -30,10 +30,10 @@
         {% endblocktranslate %}
     </div>
 {% endif %}
-{% if submission.public_slots %}
+{% if submission.current_slots %}
     <h3>
         <small>
-            {% for talk in submission.public_slots %}
+            {% for talk in submission.current_slots %}
                 {{ talk.start|datetimerange:talk.end }}, {{ talk.room.name }}
                 {% if not forloop.last %}·{% endif %}
             {% endfor %}
